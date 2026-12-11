@@ -21,7 +21,6 @@ import hfconv
 import generate_lex_common
 import voikkoutils
 import xml.dom.minidom
-import codecs
 from xml.dom import Node
 
 flag_attributes = voikkoutils.readFlagAttributes(generate_lex_common.VOCABULARY_DATA + "/flags.txt")
@@ -35,7 +34,7 @@ CLASSMAP = hfconv.compileClassmapREs(hfconv.modern_classmap)
 vocabularyFileSuffixes = ["ep", "ee", "es", "em", "t", "nl", "l", "n", "h", "p", "a", "s", "c"]
 vocabularyFiles = {}
 for fileSuffix in vocabularyFileSuffixes:
-	vocFile = codecs.open(OPTIONS["destdir"] + "/joukahainen-" + fileSuffix + ".lexc", 'w', 'UTF-8')
+	vocFile = open(OPTIONS["destdir"] + "/joukahainen-" + fileSuffix + ".lexc", 'w', encoding='UTF-8')
 	vocFile.write("! This is automatically generated intermediate lexicon file for\n")
 	vocFile.write("! VVFST morphology of voikko-fi. The original source data is\n")
 	vocFile.write("! distributed under the GNU General Public License, version 2 or\n")

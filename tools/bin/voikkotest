@@ -19,7 +19,6 @@
 
 import sys
 import locale
-import codecs
 import os
 import subprocess
 import getopt
@@ -80,7 +79,7 @@ def runCompatibilityTests():
 	if not os.path.isfile(assertionFileName):
 		print("Warning: compatibility assertions file was not found, not performing any compatibility tests")
 		return
-	assertionFile = codecs.open(assertionFileName)
+	assertionFile = open(assertionFileName)
 	index = assertionFile.read()
 	assertionFile.close()
 	compatTestCount = 0
@@ -148,7 +147,7 @@ def build(configMap):
 def spell_tests(voikko, testFile):
 	if not os.access(testFile, os.R_OK):
 		return True
-	inputfile = codecs.open(testFile, "r", ENCODING)
+	inputfile = open(testFile, "r", encoding=ENCODING)
 	testcount = 0
 	failcount = 0
 	linecount = 0
@@ -194,7 +193,7 @@ def spell_tests(voikko, testFile):
 def hyphen_tests(voikko, testFile):
 	if not os.access(testFile, os.R_OK):
 		return True
-	inputfile = codecs.open(testFile, "r", ENCODING)
+	inputfile = open(testFile, "r", encoding=ENCODING)
 	testcount = 0
 	failcount = 0
 	section = ""
@@ -240,7 +239,7 @@ def stripWhitespaceAndComments(line):
 def grammar_tests(voikko, testFile):
 	if not os.access(testFile, os.R_OK):
 		return True
-	inputfile = codecs.open(testFile, "r", ENCODING)
+	inputfile = open(testFile, "r", encoding=ENCODING)
 	testcount = 0
 	failcount = 0
 	section = ""
@@ -301,7 +300,7 @@ def setOptions(voikko, section):
 def suggestion_tests(voikko, testFile):
 	if not os.access(testFile, os.R_OK):
 		return True
-	inputfile = codecs.open(testFile, "r", ENCODING)
+	inputfile = open(testFile, "r", encoding=ENCODING)
 	testcount = 0
 	failcount = 0
 	section = ""
@@ -382,7 +381,7 @@ def diffMorphoAnalyses(expectedAnalyses, expectedAnalysesCount,
 def morpho_tests(voikko, testFile):
 	if not os.access(testFile, os.R_OK):
 		return True
-	inputfile = codecs.open(testFile, "r", ENCODING)
+	inputfile = open(testFile, "r", encoding=ENCODING)
 	testcount = 0
 	failcount = 0
 	linecount = 0
@@ -458,7 +457,7 @@ def morpho_tests(voikko, testFile):
 def tokenizer_tests(voikko, testFile):
 	if not os.access(testFile, os.R_OK):
 		return True
-	inputfile = codecs.open(testFile, "r", ENCODING)
+	inputfile = open(testFile, "r", encoding=ENCODING)
 	testcount = 0
 	failcount = 0
 	inputString = None
@@ -494,7 +493,7 @@ def tokenizer_tests(voikko, testFile):
 def sentence_tests(voikko, testFile):
 	if not os.access(testFile, os.R_OK):
 		return True
-	inputfile = codecs.open(testFile, "r", ENCODING)
+	inputfile = open(testFile, "r", encoding=ENCODING)
 	testcount = 0
 	failcount = 0
 	inputString = None
@@ -580,7 +579,7 @@ else:
 		if os.access(testdir + "/skip.this", os.R_OK):
 			continue
 		print("Starting test suite under", testdir)
-		configFile = codecs.open(testdir + "/config.txt", "r", ENCODING)
+		configFile = open(testdir + "/config.txt", "r", encoding=ENCODING)
 		configMap = {}
 		while True:
 			line = configFile.readline()

@@ -17,7 +17,6 @@
 # This module contains general helper functions and classes for use
 # with Python and Voikko.
 
-import codecs
 import os
 import locale
 import sys
@@ -63,7 +62,7 @@ def removeComments(line):
 def readFlagAttributes(filename):
 	"""Returns a map of flag attributes from given file. The keys in the
 	map are in form xmlGroup/xmlFlag, such as 'compounding/ei_ys'."""
-	inputfile = codecs.open(filename, 'r', 'UTF-8')
+	inputfile = open(filename, 'r', encoding='UTF-8')
 	flags = {}
 	fileCont = True
 	while fileCont:

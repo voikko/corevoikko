@@ -26,7 +26,6 @@
 # grep -A1 '<usage>' ../vocabulary/joukahainen.xml|grep flag|sort -u|gawk '{printf "%s,", substr($1,7,length($1)-13)}'
 
 
-import codecs
 import getopt
 import re
 import sys
@@ -56,9 +55,9 @@ def print_historical_inflection (word):
 
 OPTIONS = generate_lex_common.get_options()
 
-infile = codecs.open (OPTIONS["destdir"] + u"/all.lexc", "r", "UTF-8")
-outfile = codecs.open (OPTIONS["destdir"] + u"/all-sukija.lexc", 'w', 'UTF-8')
-sukijafile = codecs.open (OPTIONS["destdir"] + u"/poikkeavat-sukija.lexc", 'r', 'UTF-8')
+infile = open (OPTIONS["destdir"] + u"/all.lexc", "r", encoding="UTF-8")
+outfile = open (OPTIONS["destdir"] + u"/all-sukija.lexc", 'w', encoding='UTF-8')
+sukijafile = open (OPTIONS["destdir"] + u"/poikkeavat-sukija.lexc", 'r', encoding='UTF-8')
 
 C = "[qwrtpsšdfghjklzžxcvbnm]"      # Kerakkeet.
 M = "[bcdfghklmnpqrsštvwxzži]"      # Kerakkeet - j + i.

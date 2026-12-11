@@ -20,7 +20,6 @@ sys.path.append("common")
 import hfconv
 import generate_lex_common
 import voikkoutils
-import codecs
 
 
 def addDiacritics(line):
@@ -127,9 +126,9 @@ def appendLexicon(lexiconName, lines, lexcFile):
 # Get command line options
 OPTIONS = generate_lex_common.get_options()
 
-lexcFile = codecs.open(OPTIONS["destdir"] + "/" + "taivutuskaavat.lexc", 'w', 'UTF-8')
+lexcFile = open(OPTIONS["destdir"] + "/" + "taivutuskaavat.lexc", 'w', encoding='UTF-8')
 
-infile = codecs.open("vvfst/taivutuskaavat.lexc.in", "r", "UTF-8")
+infile = open("vvfst/taivutuskaavat.lexc.in", "r", encoding="UTF-8")
 
 lexicon = ""
 lexcLines = []

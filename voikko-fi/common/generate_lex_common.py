@@ -21,7 +21,6 @@
 
 import hfconv
 import voikkoutils
-import codecs
 import getopt
 import sys
 from xml.dom import Node
