@@ -50,12 +50,6 @@ BackendProperties::BackendProperties(const string & backend, const string & path
 	advertised(advertised) {
 }
 
-BackendProperties::BackendProperties(const BackendProperties & props) :
-	path(props.path),
-	backend(props.backend),
-	advertised(props.advertised) {
-}
-
 const string & BackendProperties::getPath() const {
 	return path;
 }

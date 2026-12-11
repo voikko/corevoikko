@@ -49,8 +49,6 @@ class BackendProperties {
 	           const std::string & path,
 	           bool advertised);
 
-	BackendProperties(const BackendProperties & props);
-
 	const std::string & getPath() const;
 	const std::string & getBackend() const;
 	bool isAdvertised() const;

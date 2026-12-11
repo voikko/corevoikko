@@ -62,8 +62,6 @@ class Dictionary {
 	           const LanguageTag & language,
 	           const std::string & description);
 
-	Dictionary(const Dictionary & dictionary);
-
 	const BackendProperties & getMorBackend() const;
 	const BackendProperties & getGramMorBackend() const;
 	const BackendProperties & getGrammarBackend() const;

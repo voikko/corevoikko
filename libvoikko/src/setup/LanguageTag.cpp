@@ -38,12 +38,6 @@ LanguageTag::LanguageTag() :
 	privateUse("") {
 }
 
-LanguageTag::LanguageTag(const LanguageTag & languageTag) :
-	language(languageTag.language),
-	script(languageTag.script),
-	privateUse(languageTag.privateUse) {
-}
-
 static void lowercaseTagPart(string & tagPart) {
 	for (size_t i = 0; i < tagPart.size(); ++i) {
 		char current = tagPart.at(i);

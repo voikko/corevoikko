@@ -36,7 +36,7 @@ namespace libvoikko { namespace morphology {
 Analyzer::~Analyzer() {
 }
 
-std::list<const wchar_t *> Analyzer::getAttributeValues(const char * attributeName) {
+std::list<const wchar_t *> Analyzer::getAttributeValues(const char * /* attributeName */) {
 	// Default implementation will handle all attributes as if their values cannot be enumerated.
 	return list<const wchar_t *>();
 }

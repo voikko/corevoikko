@@ -63,18 +63,6 @@ Dictionary::Dictionary(const BackendProperties & morBackend,
 	isDefaultDict(false) {
 }
 
-Dictionary::Dictionary(const Dictionary & dictionary) :
-	morBackend(dictionary.morBackend),
-	gramMorBackend(dictionary.gramMorBackend),
-	grammarBackend(dictionary.grammarBackend),
-	spellBackend(dictionary.spellBackend),
-	suggestionBackend(dictionary.suggestionBackend),
-	hyphenatorBackend(dictionary.hyphenatorBackend),
-	language(dictionary.language),
-	description(dictionary.description),
-	isDefaultDict(dictionary.isDefaultDict) {
-}
-
 const BackendProperties & Dictionary::getMorBackend() const {
 	return morBackend;
 }

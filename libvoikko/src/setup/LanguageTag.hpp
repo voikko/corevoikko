@@ -42,7 +42,6 @@ class LanguageTag {
 	
 	public:
 		LanguageTag();
-		LanguageTag(const LanguageTag & languageTag);
 		
 		const std::string & getLanguage() const;
 		void setLanguage(const std::string & language);
