@@ -99,12 +99,12 @@ bool VfstAutocorrectCheck::check(VoikkoHandle * options, const Sentence * senten
 			if (sentenceLengthUtf + token->tokenlen >= BUFFER_SIZE) {
 				return false; // sentence is unreasonably long
 			}
-			for (size_t i = 0; i < token->tokenlen; i++) {
-				if (::wcschr(L"\u00AD", tokenStr[i])) {
+			for (size_t j = 0; j < token->tokenlen; j++) {
+				if (::wcschr(L"\u00AD", tokenStr[j])) {
 					skippedChars++;
 				}
 				else {
-					inputBuffer[sentenceLengthUtf + i - skippedChars] = tokenStr[i];
+					inputBuffer[sentenceLengthUtf + j - skippedChars] = tokenStr[j];
 				}
 			}
 			tokenUtfLen = token->tokenlen - skippedChars;

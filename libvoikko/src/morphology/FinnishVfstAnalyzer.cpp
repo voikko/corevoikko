@@ -411,8 +411,8 @@ static bool isValidAnalysis(const wchar_t * fstOutput, size_t len) {
 				if (!(hyphenUnconditionallyAllowed && hyphenPresent)) {
 					lastChar = SimpleChar::lower(lastChar);
 					wchar_t nextChar = SimpleChar::lower(fstOutput[i]);
-					bool hyphenRequired = (((lastChar == nextChar) && wcschr(VOIKKO_VOWELS, lastChar)) || (lastChar >= L'0' && lastChar <= L'9'));
-					if (hyphenRequired != hyphenPresent) {
+					bool hyphenRequired2 = (((lastChar == nextChar) && wcschr(VOIKKO_VOWELS, lastChar)) || (lastChar >= L'0' && lastChar <= L'9'));
+					if (hyphenRequired2 != hyphenPresent) {
 						return false;
 					}
 				}
@@ -623,13 +623,13 @@ static wchar_t * parseBaseform(const wchar_t * fstOutput, size_t fstLen, const w
 						for (size_t j = i; j + 4 < fstLen; j++) {
 							if (wcsncmp(fstOutput + j, L"[Lep]", 5) == 0) {
 								baseformPos = latestXpStartInBaseform;
-								for (size_t i = latestXpStartInFst; i < fstLen && fstOutput[i] != L'['; i++) {
-									if (fstOutput[i] != L'=') {
-										if (i == latestXpStartInFst) {
-											baseform[baseformPos++] = SimpleChar::upper(fstOutput[i]);
+								for (size_t k = latestXpStartInFst; k < fstLen && fstOutput[k] != L'['; k++) {
+									if (fstOutput[k] != L'=') {
+										if (k == latestXpStartInFst) {
+											baseform[baseformPos++] = SimpleChar::upper(fstOutput[k]);
 										}
 										else {
-											baseform[baseformPos++] = fstOutput[i];
+											baseform[baseformPos++] = fstOutput[k];
 										}
 									}
 								}
